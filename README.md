@@ -8,15 +8,16 @@
 
 需要 Python 3.9 以上，不用安裝其他套件。目前只在 macOS 測過。
 
-1. **放到固定位置**。skill 是用 symlink 連到這個資料夾，之後搬動資料夾連結會失效。
-2. **改 `instructions/shared.md` 與 `instructions/claude.md`**。把 `<…>` 換成自己的內容，用不到的段落刪掉。已經有 `~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md` 的話，先把要留的規則搬進來。
-3. **看會改到什麼**。這一步不會動到你的設定：
+1. **建立自己的 repo**。在這個範本的 GitHub 頁面按「Use this template」→「Create a new repository」，Owner 選自己，可見性選 Private。不要直接 clone 範本來改，否則 push 時會把你的個人規則推到範本。
+2. **clone 自己的 repo 到固定位置**。skill 是用 symlink 連到這個資料夾，之後搬動資料夾連結會失效。
+3. **改 `instructions/shared.md` 與 `instructions/claude.md`**。把 `<…>` 換成自己的內容，用不到的段落刪掉。已經有 `~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md` 的話，先把要留的規則搬進來。
+4. **看會改到什麼**。這一步不會動到你的設定：
 
    ```bash
    ./deploy.py check
    ```
 
-4. **部署**：
+5. **部署**：
 
    ```bash
    ./deploy.py apply
@@ -28,7 +29,7 @@
    ./deploy.py apply --force ~/.claude/CLAUDE.md
    ```
 
-5. **開新的 session**，新規則才會讀到。
+6. **開新的 session**，新規則才會讀到。
 
 ## 內容
 
